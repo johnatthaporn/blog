@@ -1,0 +1,10 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+    <h1>BlogList</h1>
+    {% for each in all %}
+        <p>
+            <a href="{% url 'blog:blog_detail' each.pk %}" class="w3-button w3-ripple w3-teal">{{each}}</a>
+        </p>
+    {% endfor %}
+{% endblock %}

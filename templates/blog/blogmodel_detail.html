@@ -1,0 +1,28 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+    <h1>{{blogmodel}}</h1>
+    {{blogmodel.content.html | safe}}
+
+    <a href="{% url 'blog:blog_update' blogmodel.pk %}" class="w3-button w3-border w3-border-blue w3-hover-pale-blue">Update</a> 
+    <a href="{% url 'blog:blog_delete' blogmodel.pk %}" class="w3-button w3-border w3-border-red w3-hover-pale-red">Delete</a>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+    // Find all <pre> tags with class ql-syntax
+    const preTags = document.querySelectorAll("pre.ql-syntax");
+
+    preTags.forEach(pre => {
+        // Check if it already contains a <code> tag
+        if (!pre.querySelector("code")) {
+        // Wrap the existing content in a <code> tag
+        const code = document.createElement("code");
+        code.innerHTML = pre.innerHTML; // preserve the content
+        pre.innerHTML = "";             // clear the pre
+        pre.appendChild(code);          // insert the new code tag
+        }
+    });
+    });
+    </script>
+
+{% endblock %}
